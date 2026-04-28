@@ -3,7 +3,9 @@ import AVFoundation
 
 class GameScene: SKScene, SKPhysicsContactDelegate {
 
-    // MARK: - Tuning constants
+    // MARK: - Constants (matched to the working React Native version)
+    // RN used GRAVITY=0.5/frame and JUMP=-10/frame at 60fps
+    // Converted: gravity = 0.5 * 60^2 = 1800 pts/s², jump = 10 * 60 = 600 pts/s
     private enum C {
         static let groundH:       CGFloat = 80
         static let pipeW:         CGFloat = 65
@@ -11,45 +13,51 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         static let capH:          CGFloat = 24
         static let capExtra:      CGFloat = 7
         static let birdSize               = CGSize(width: 54, height: 54)
-        static let jumpImpulse:   CGFloat = 380
-        static let basePipeSpeed: CGFloat = 145   // pts/sec
-        static let speedPerPoint: CGFloat = 3     // difficulty ramp
+        static let jumpVelocity:  CGFloat = 600
+        static let gravity:       CGFloat = -1800
+        static let basePipeSpeed: CGFloat = 145
+        static let speedPerPoint: CGFloat = 3
         static let maxSpeedBonus: CGFloat = 80
         static let spawnInterval: TimeInterval = 1.8
     }
 
-    // MARK: - Callbacks to SwiftUI
     var onScore:    (() -> Void)?
     var onGameOver: ((Int) -> Void)?
 
-    // MARK: - State
-    private var bird: SKSpriteNode!
-    private var isGameOver  = false
-    private var physicsLive = false   // false until first tap
-    private var score       = 0
-
-    // MARK: - Audio
-    private var flapPlayer: AVAudioPlayer?
-    private var hitPlayer:  AVAudioPlayer?
+    private var bird:        SKSpriteNode!
+    private var isGameOver   = false
+    private var physicsLive  = false
+    private var score        = 0
+    private var flapPlayer:  AVAudioPlayer?
+    private var hitPlayer:   AVAudioPlayer?
 
     // MARK: - Factory
     static func make() -> GameScene {
-        let s = GameScene(size: CGSize(width: 1, height: 1))
+        var size = UIScreen.main.bounds.size
+        // Ensure portrait
+        if size.width > size.height { size = CGSize(width: size.height, height: size.width) }
+        let s = GameScene(size: size)
         s.scaleMode = .resizeFill
         return s
     }
 
     // MARK: - Lifecycle
     override func didMove(to view: SKView) {
-        physicsWorld.gravity   = CGVector(dx: 0, dy: -10)
+        // Sync to real view size in case SwiftUI layout differs
+        if view.bounds.size.width > 0 { self.size = view.bounds.size }
+
+        physicsWorld.gravity         = CGVector(dx: 0, dy: C.gravity)
         physicsWorld.contactDelegate = self
+        // Pause physics until the first tap — bird floats in place
+        physicsWorld.speed           = 0
+
         setupBackground()
         setupGround()
         setupBird()
         loadSounds()
     }
 
-    // MARK: - Scene setup
+    // MARK: - Setup
 
     private func setupBackground() {
         backgroundColor = SKColor(red: 0.44, green: 0.77, blue: 0.81, alpha: 1)
@@ -85,9 +93,9 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
             size: CGSize(width: size.width, height: C.groundH)
         )
         gNode.position = CGPoint(x: size.width / 2, y: C.groundH / 2)
-        gNode.zPosition = 10; gNode.name = "ground"
+        gNode.zPosition = 10
         gNode.physicsBody = SKPhysicsBody(rectangleOf: gNode.size)
-        gNode.physicsBody?.isDynamic      = false
+        gNode.physicsBody?.isDynamic          = false
         gNode.physicsBody?.categoryBitMask    = PhysicsCategory.ground
         gNode.physicsBody?.contactTestBitMask = PhysicsCategory.bird
         gNode.physicsBody?.collisionBitMask   = 0
@@ -106,13 +114,21 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         bird.position  = CGPoint(x: size.width * 0.25, y: size.height * 0.50)
         bird.zPosition = 5
 
+        // Gentle hover animation while waiting for first tap
+        let hover = SKAction.sequence([
+            SKAction.moveBy(x: 0, y: 8, duration: 0.5),
+            SKAction.moveBy(x: 0, y: -8, duration: 0.5)
+        ])
+        bird.run(SKAction.repeatForever(hover), withKey: "hover")
+
         let radius = min(C.birdSize.width, C.birdSize.height) / 2 - 6
         bird.physicsBody = SKPhysicsBody(circleOfRadius: radius)
-        bird.physicsBody?.isDynamic           = false   // enabled on first tap
-        bird.physicsBody?.allowsRotation      = false
-        bird.physicsBody?.categoryBitMask     = PhysicsCategory.bird
-        bird.physicsBody?.contactTestBitMask  = PhysicsCategory.pipe | PhysicsCategory.ground
-        bird.physicsBody?.collisionBitMask    = 0
+        bird.physicsBody?.isDynamic          = false   // frozen until first tap
+        bird.physicsBody?.allowsRotation     = false
+        bird.physicsBody?.affectedByGravity  = false   // belt + suspenders
+        bird.physicsBody?.categoryBitMask    = PhysicsCategory.bird
+        bird.physicsBody?.contactTestBitMask = PhysicsCategory.pipe | PhysicsCategory.ground
+        bird.physicsBody?.collisionBitMask   = 0
         addChild(bird)
     }
 
@@ -127,84 +143,78 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         p?.prepareToPlay(); return p
     }
 
-    // MARK: - Touch input
+    // MARK: - Input
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard !isGameOver else { return }
         if !physicsLive {
             physicsLive = true
-            bird.physicsBody?.isDynamic = true
+            bird.removeAction(forKey: "hover")
+            bird.physicsBody?.isDynamic         = true
+            bird.physicsBody?.affectedByGravity = true
+            physicsWorld.speed = 1
             startSpawningPipes()
         }
         flap()
     }
 
     private func flap() {
-        bird.physicsBody?.velocity = CGVector.zero
-        bird.physicsBody?.applyImpulse(CGVector(dx: 0, dy: C.jumpImpulse))
+        // Set velocity directly — no mass/impulse issues
+        bird.physicsBody?.velocity = CGVector(dx: 0, dy: C.jumpVelocity)
         flapPlayer?.currentTime = 0; flapPlayer?.play()
     }
 
-    // MARK: - Pipe spawning
+    // MARK: - Pipes
 
     private func startSpawningPipes() {
-        let first = SKAction.wait(forDuration: 1.2)
         let spawn = SKAction.run { [weak self] in self?.spawnPipePair() }
         let wait  = SKAction.wait(forDuration: C.spawnInterval)
-        run(SKAction.sequence([first, spawn,
-            SKAction.repeatForever(SKAction.sequence([wait, spawn]))]), withKey: "pipes")
+        run(SKAction.sequence([
+            SKAction.wait(forDuration: 1.2),
+            spawn,
+            SKAction.repeatForever(SKAction.sequence([wait, spawn]))
+        ]), withKey: "pipes")
     }
 
     private func spawnPipePair() {
         guard !isGameOver else { return }
-
         let minH: CGFloat = 60
         let maxH = size.height - C.groundH - C.pipeGap - minH
         guard maxH > minH else { return }
-        let topH        = CGFloat.random(in: minH...maxH)
-        let botTopY     = size.height - topH - C.pipeGap
-        let botH        = botTopY - C.groundH
+
+        let topH    = CGFloat.random(in: minH...maxH)
+        let botTopY = size.height - topH - C.pipeGap
+        let botH    = botTopY - C.groundH
         guard botH > 0 else { return }
 
-        let speedBonus  = min(CGFloat(score) * C.speedPerPoint, C.maxSpeedBonus)
-        let speed       = C.basePipeSpeed + speedBonus
-        let travel      = size.width + C.pipeW * 2 + 20
-        let duration    = TimeInterval(travel / speed)
+        let speed    = C.basePipeSpeed + min(CGFloat(score) * C.speedPerPoint, C.maxSpeedBonus)
+        let travel   = size.width + C.pipeW * 2 + 20
+        let duration = TimeInterval(travel / speed)
 
-        let container   = SKNode()
+        let container = SKNode()
         container.position  = CGPoint(x: size.width + C.pipeW + 10, y: 0)
-        container.zPosition = 3; container.name = "pipePair"
+        container.zPosition = 3
         addChild(container)
 
-        // Top pipe body
-        addSeg(container, y: size.height - (topH - C.capH) / 2,
-               w: C.pipeW, h: topH - C.capH)
-        // Top pipe cap
-        addSeg(container, y: size.height - topH + C.capH / 2,
-               w: C.pipeW + C.capExtra * 2, h: C.capH, cap: true)
-        // Bottom pipe cap
-        addSeg(container, y: C.groundH + botH - C.capH / 2,
-               w: C.pipeW + C.capExtra * 2, h: C.capH, cap: true)
-        // Bottom pipe body
-        addSeg(container, y: C.groundH + (botH - C.capH) / 2,
-               w: C.pipeW, h: botH - C.capH)
+        addSeg(container, y: size.height - (topH - C.capH) / 2, w: C.pipeW, h: topH - C.capH)
+        addSeg(container, y: size.height - topH + C.capH / 2,   w: C.pipeW + C.capExtra * 2, h: C.capH, cap: true)
+        addSeg(container, y: C.groundH + botH - C.capH / 2,     w: C.pipeW + C.capExtra * 2, h: C.capH, cap: true)
+        addSeg(container, y: C.groundH + (botH - C.capH) / 2,   w: C.pipeW, h: botH - C.capH)
 
-        // Invisible score sensor in the gap
-        let sensorY = size.height - topH - C.pipeGap / 2
-        let sensor  = SKSpriteNode(color: .clear,
-                                   size: CGSize(width: 4, height: C.pipeGap - 10))
-        sensor.position   = CGPoint(x: 0, y: sensorY)
-        sensor.name       = "sensor"
+        let sensor = SKSpriteNode(color: .clear, size: CGSize(width: 4, height: C.pipeGap - 10))
+        sensor.position = CGPoint(x: 0, y: size.height - topH - C.pipeGap / 2)
         sensor.physicsBody = SKPhysicsBody(rectangleOf: sensor.size)
-        sensor.physicsBody?.isDynamic           = false
-        sensor.physicsBody?.affectedByGravity   = false
-        sensor.physicsBody?.categoryBitMask     = PhysicsCategory.score
-        sensor.physicsBody?.contactTestBitMask  = PhysicsCategory.bird
-        sensor.physicsBody?.collisionBitMask    = 0
+        sensor.physicsBody?.isDynamic          = false
+        sensor.physicsBody?.affectedByGravity  = false
+        sensor.physicsBody?.categoryBitMask    = PhysicsCategory.score
+        sensor.physicsBody?.contactTestBitMask = PhysicsCategory.bird
+        sensor.physicsBody?.collisionBitMask   = 0
         container.addChild(sensor)
 
-        let move   = SKAction.moveBy(x: -travel, y: 0, duration: duration)
-        container.run(SKAction.sequence([move, SKAction.removeFromParent()]))
+        container.run(SKAction.sequence([
+            SKAction.moveBy(x: -travel, y: 0, duration: duration),
+            SKAction.removeFromParent()
+        ]))
     }
 
     private func addSeg(_ parent: SKNode, y: CGFloat, w: CGFloat, h: CGFloat, cap: Bool = false) {
@@ -214,32 +224,31 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         let seg = SKSpriteNode(color: color, size: CGSize(width: w, height: h))
         seg.position = CGPoint(x: 0, y: y)
         seg.physicsBody = SKPhysicsBody(rectangleOf: CGSize(width: w, height: h))
-        seg.physicsBody?.isDynamic           = false
-        seg.physicsBody?.affectedByGravity   = false
-        seg.physicsBody?.categoryBitMask     = PhysicsCategory.pipe
-        seg.physicsBody?.contactTestBitMask  = PhysicsCategory.bird
-        seg.physicsBody?.collisionBitMask    = 0
+        seg.physicsBody?.isDynamic          = false
+        seg.physicsBody?.affectedByGravity  = false
+        seg.physicsBody?.categoryBitMask    = PhysicsCategory.pipe
+        seg.physicsBody?.contactTestBitMask = PhysicsCategory.bird
+        seg.physicsBody?.collisionBitMask   = 0
         parent.addChild(seg)
     }
 
-    // MARK: - Per-frame update
+    // MARK: - Update
 
     override func update(_ currentTime: TimeInterval) {
         guard physicsLive, !isGameOver else { return }
-        // Rotate bird: nose-up when rising, nose-down when falling
         let vy = bird.physicsBody?.velocity.dy ?? 0
         bird.zRotation = max(-.pi / 2, min(.pi / 6, vy / 600))
-        // Kill if above ceiling
-        if bird.position.y > size.height { triggerGameOver() }
+        if bird.position.y > size.height + 50 { triggerGameOver() }
     }
 
     // MARK: - Collision
 
     func didBegin(_ contact: SKPhysicsContact) {
+        guard physicsLive, !isGameOver else { return }
+
         let mask = contact.bodyA.categoryBitMask | contact.bodyB.categoryBitMask
 
         if mask & PhysicsCategory.score != 0 {
-            // Disable sensor so it can't fire again
             let sensorBody = contact.bodyA.categoryBitMask == PhysicsCategory.score
                 ? contact.bodyA : contact.bodyB
             sensorBody.categoryBitMask = 0
@@ -252,25 +261,15 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         }
     }
 
-    // MARK: - Game over
+    // MARK: - Game Over
 
     private func triggerGameOver() {
         guard !isGameOver else { return }
         isGameOver = true
+        physicsWorld.speed = 0
         removeAction(forKey: "pipes")
-        bird.physicsBody?.isDynamic = false
-        bird.physicsBody?.velocity  = .zero
-
+        bird.physicsBody?.velocity = .zero
         hitPlayer?.currentTime = 0; hitPlayer?.play()
-
-        // Screen shake
-        let shake = SKAction.sequence([
-            SKAction.moveBy(x: -8, y: 0, duration: 0.05),
-            SKAction.moveBy(x: 16, y: 0, duration: 0.05),
-            SKAction.moveBy(x: -8, y: 0, duration: 0.05),
-        ])
-        camera?.run(shake)
-
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in
             self?.onGameOver?(self?.score ?? 0)
         }
