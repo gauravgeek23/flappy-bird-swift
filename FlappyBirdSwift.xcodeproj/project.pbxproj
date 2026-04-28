@@ -1,0 +1,376 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4FDDC352D5C4B97FE404C862 /* PhysicsCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1481C4F118B2B04B909803 /* PhysicsCategory.swift */; };
+		648A670A243DB061B2554A44 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A28B9EC7AAAC0DF266258C9 /* GameScene.swift */; };
+		69E5B6F8D7AF350524AFE374 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B46371E8AF8C528EFE887D /* GameOverView.swift */; };
+		6C821BFE80C6FEF9657ED3F7 /* GameManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BC99CC434A2198BFE4C6F7 /* GameManager.swift */; };
+		7FC071F097391C25EA89A324 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFA814A47586CA1D390773C9 /* SpriteKit.framework */; };
+		957D4B2207FB7BDA4FCC5AB1 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9C085F9766D67EC229C2C795 /* AVFoundation.framework */; };
+		993D76F549921FAD34BB9442 /* flap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = DCAB1E684EDEF138E98C8C3B /* flap.mp3 */; };
+		9AAD71FA456D0B0D0065C8CD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B508D15C8BB37EAA03976A15 /* ContentView.swift */; };
+		C6F6DCFCD2212C786DCCDB8C /* hit.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = D0544856F67B41EADAF039BA /* hit.mp3 */; };
+		C999D11DF59D032BA5A1CE97 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 96AAE9EE05D7E2B020257BEF /* Assets.xcassets */; };
+		E7ADD6DAE0F01973C4FA5BCA /* FlappyBirdSwiftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70267768DA57720C0B2301B /* FlappyBirdSwiftApp.swift */; };
+		FC7C344F87B22370BDA1FF3E /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E4ABBBD0C563631074BE3EC /* StartView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0D1481C4F118B2B04B909803 /* PhysicsCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhysicsCategory.swift; sourceTree = "<group>"; };
+		19BC99CC434A2198BFE4C6F7 /* GameManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameManager.swift; sourceTree = "<group>"; };
+		1A28B9EC7AAAC0DF266258C9 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+		2E4ABBBD0C563631074BE3EC /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
+		51B46371E8AF8C528EFE887D /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
+		96AAE9EE05D7E2B020257BEF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9C085F9766D67EC229C2C795 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = AVFoundation.framework; sourceTree = "<group>"; };
+		AFA814A47586CA1D390773C9 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = SpriteKit.framework; sourceTree = "<group>"; };
+		B508D15C8BB37EAA03976A15 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B8385F949713998017009411 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BDA0968E26F3F7A7B40090B1 /* FlappyBirdSwift.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FlappyBirdSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C70267768DA57720C0B2301B /* FlappyBirdSwiftApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlappyBirdSwiftApp.swift; sourceTree = "<group>"; };
+		D0544856F67B41EADAF039BA /* hit.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = hit.mp3; sourceTree = "<group>"; };
+		DCAB1E684EDEF138E98C8C3B /* flap.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = flap.mp3; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8422E6A3DCC9FC70F73B0227 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7FC071F097391C25EA89A324 /* SpriteKit.framework in Frameworks */,
+				957D4B2207FB7BDA4FCC5AB1 /* AVFoundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		20C342B47D0654AD60325843 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DCAB1E684EDEF138E98C8C3B /* flap.mp3 */,
+				D0544856F67B41EADAF039BA /* hit.mp3 */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		393FE24AA41565E2D89BC15C = {
+			isa = PBXGroup;
+			children = (
+				8B80EBA12437470BDD70356F /* FlappyBirdSwift */,
+				9E7F8E8CFB48D0A56C6B5E80 /* Frameworks */,
+				D94F26421A126355608AF1FA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8B80EBA12437470BDD70356F /* FlappyBirdSwift */ = {
+			isa = PBXGroup;
+			children = (
+				96AAE9EE05D7E2B020257BEF /* Assets.xcassets */,
+				B508D15C8BB37EAA03976A15 /* ContentView.swift */,
+				C70267768DA57720C0B2301B /* FlappyBirdSwiftApp.swift */,
+				19BC99CC434A2198BFE4C6F7 /* GameManager.swift */,
+				51B46371E8AF8C528EFE887D /* GameOverView.swift */,
+				1A28B9EC7AAAC0DF266258C9 /* GameScene.swift */,
+				B8385F949713998017009411 /* Info.plist */,
+				0D1481C4F118B2B04B909803 /* PhysicsCategory.swift */,
+				2E4ABBBD0C563631074BE3EC /* StartView.swift */,
+				20C342B47D0654AD60325843 /* Resources */,
+			);
+			path = FlappyBirdSwift;
+			sourceTree = "<group>";
+		};
+		9E7F8E8CFB48D0A56C6B5E80 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9C085F9766D67EC229C2C795 /* AVFoundation.framework */,
+				AFA814A47586CA1D390773C9 /* SpriteKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D94F26421A126355608AF1FA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BDA0968E26F3F7A7B40090B1 /* FlappyBirdSwift.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C3D6F943BA98866A2B4876ED /* FlappyBirdSwift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6980F815008993E724B531D6 /* Build configuration list for PBXNativeTarget "FlappyBirdSwift" */;
+			buildPhases = (
+				35F28129F0E3405C1DF4576F /* Sources */,
+				08BE69629F80900E77DEB167 /* Resources */,
+				8422E6A3DCC9FC70F73B0227 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlappyBirdSwift;
+			packageProductDependencies = (
+			);
+			productName = FlappyBirdSwift;
+			productReference = BDA0968E26F3F7A7B40090B1 /* FlappyBirdSwift.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8671AFD7F366D1E23E75A0AF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 1563FBFF1667F95B6521697C /* Build configuration list for PBXProject "FlappyBirdSwift" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 393FE24AA41565E2D89BC15C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D94F26421A126355608AF1FA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C3D6F943BA98866A2B4876ED /* FlappyBirdSwift */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		08BE69629F80900E77DEB167 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C999D11DF59D032BA5A1CE97 /* Assets.xcassets in Resources */,
+				993D76F549921FAD34BB9442 /* flap.mp3 in Resources */,
+				C6F6DCFCD2212C786DCCDB8C /* hit.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		35F28129F0E3405C1DF4576F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9AAD71FA456D0B0D0065C8CD /* ContentView.swift in Sources */,
+				E7ADD6DAE0F01973C4FA5BCA /* FlappyBirdSwiftApp.swift in Sources */,
+				6C821BFE80C6FEF9657ED3F7 /* GameManager.swift in Sources */,
+				69E5B6F8D7AF350524AFE374 /* GameOverView.swift in Sources */,
+				648A670A243DB061B2554A44 /* GameScene.swift in Sources */,
+				4FDDC352D5C4B97FE404C862 /* PhysicsCategory.swift in Sources */,
+				FC7C344F87B22370BDA1FF3E /* StartView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		65E18DFD1A71578C6BFE1E1E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = FlappyBirdSwift/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gauravkumar.FlappyBirdSwift;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		6A24FB028DA07B8C337F7010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		6FA59D85DA54C675CE0C9E3A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = FlappyBirdSwift/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gauravkumar.FlappyBirdSwift;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E427DA519BAF5B8867D20FB2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1563FBFF1667F95B6521697C /* Build configuration list for PBXProject "FlappyBirdSwift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A24FB028DA07B8C337F7010 /* Debug */,
+				E427DA519BAF5B8867D20FB2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6980F815008993E724B531D6 /* Build configuration list for PBXNativeTarget "FlappyBirdSwift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6FA59D85DA54C675CE0C9E3A /* Debug */,
+				65E18DFD1A71578C6BFE1E1E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8671AFD7F366D1E23E75A0AF /* Project object */;
+}
